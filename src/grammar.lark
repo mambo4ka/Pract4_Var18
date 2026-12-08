@@ -1,0 +1,27 @@
+start: statement*
+
+?statement: const_decl
+          | value
+
+const_decl: "var" NAME "=" value ";"
+
+?value: INT              -> integer
+      | STRING           -> string
+      | array
+      | dictionary
+      | const_ref
+
+array: "#(" [value ("," value)* [","]] ")"
+
+dictionary: "{" [pair ("," pair)* [","]] "}"
+
+pair: NAME "=" value
+
+const_ref: "|" NAME "|"
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+INT: /[1-9][0-9]*/
+STRING: /\[\[(?s:.*?)\]\]/
+
+%import common.WS
+%ignore WS
